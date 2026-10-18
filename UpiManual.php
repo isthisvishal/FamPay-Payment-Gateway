@@ -91,10 +91,9 @@ class UpiManual extends Gateway
             [
                 'name'        => 'gmail_app_password',
                 'label'       => 'Gmail App Password',
-                'type'        => 'text',
+                'type'        => 'password',
                 'required'    => true,
-                'encrypted'   => true,
-                'description' => '16-char App Password for Gmail IMAP access. Get from myaccount.google.com → Security → 2-Step Verification → App Passwords. Create one named Paymenter UPI Gateway.',
+                'description' => '16-char App Password for Gmail IMAP access. Get from myaccount.google.com → Security → 2-Step Verification → App Passwords. Create one named Paymenter UPI Gateway. Value is hidden after saving.',
             ],
         ];
     }
@@ -401,6 +400,7 @@ EOT;
             'invoice'           => $invoice,
             'unique_amount'     => $uniqueAmount,
             'upi_id'            => $upiId,
+            'biz_name'          => $bizName,
             'qr_url'            => $qrUrl,
             'upi_string'        => $upiString,
             'expires_at'        => $payment->expires_at->toIso8601String(),

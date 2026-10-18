@@ -27,3 +27,10 @@ Route::middleware(['web', 'signed', 'throttle:3,1'])
     ])
     ->name('upi-manual.submit');
 
+Route::get('/upi-manual/status/{invoice}', function (\App\Models\Invoice $invoice) {
+    return response()->json([
+        'status' => $invoice->status,
+        'paid'   => in_array(strtolower($invoice->status), ['paid', 'completed']),
+    ]);
+})->name('upi-manual.status');
+

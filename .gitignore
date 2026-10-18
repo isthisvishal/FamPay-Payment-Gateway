@@ -1,0 +1,21 @@
+# Environments and Sensitive Credentials
+.env
+.env.*
+*.key
+*.pem
+OGAUTH.txt
+id_rsa*
+*.log
+
+# Dependencies
+node_modules/
+vendor/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Build artifacts and caches
+.system_generated/
+.idea/
+.vscode/
